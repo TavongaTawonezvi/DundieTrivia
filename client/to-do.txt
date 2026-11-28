@@ -1,0 +1,6 @@
+-- fix footer positioning and dark/light variants *** --DONE
+fix footer that's covering content of game
+-- fix progressbar sync with game **
+-- add 'add a question to the game' form with post api call to mongo collection --DONE
+-- add new logos -- DONE
+-- fix mobile look

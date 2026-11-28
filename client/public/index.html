@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark')
+      localStorage.theme = 'dark'
+      } else {
+      document.documentElement.classList.remove('dark')
+      localStorage.theme = 'light'
+      }
+      console.log(document.documentElement.classList)
+    </script>
+  </head>
+  <body class="dark:bg-slate-800" style="min-height: 100vh;">
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <div  id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
