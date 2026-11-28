@@ -1,3 +1,72 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Theme: "office paperwork". Values are RGB channels so Tailwind can add opacity. */
+@layer base {
+  :root {
+    --paper: 236 230 216;
+    --sheet: 255 253 247;
+    --manila: 233 214 164;
+    --ink: 34 32 28;
+    --ink-muted: 107 101 89;
+    --rule: 214 205 186;
+    --stamp: 192 57 43;
+    --approve: 39 120 72;
+    --highlighter: 253 230 90;
+    --sticky: 254 240 138;
+  }
+
+  /* Dark mode: "the office after hours" */
+  .dark {
+    --paper: 24 23 20;
+    --sheet: 36 34 30;
+    --manila: 74 63 38;
+    --ink: 236 230 216;
+    --ink-muted: 163 156 140;
+    --rule: 66 62 54;
+    --stamp: 235 94 74;
+    --approve: 98 190 128;
+    --highlighter: 110 96 22;
+    --sticky: 92 80 34;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}
+
+/* Shared building blocks, so the same styles aren't repeated in every component. */
+@layer components {
+  /* A sheet of paper with a second page peeking out underneath. */
+  .sheet {
+    @apply rounded-sm border border-rule bg-sheet;
+    box-shadow: 4px 4px 0 -1px rgb(var(--sheet)), 4px 4px 0 0 rgb(var(--rule));
+  }
+
+  /* Folder tab sitting on top of a .sheet */
+  .folder-tab {
+    @apply inline-block rounded-t-md border border-b-0 px-4 py-1.5 font-mono text-sm font-bold;
+  }
+
+  .label {
+    @apply font-mono text-xs font-bold uppercase tracking-wider text-ink-muted;
+  }
+
+  /* Rubber stamp. Wrap it in a rotated element; the stamp itself animates in. */
+  .stamp {
+    @apply inline-block animate-stamp rounded-sm border-[3px] border-double border-current px-3 py-1 font-mono text-lg font-bold uppercase tracking-widest motion-reduce:animate-none;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border-2 border-ink bg-ink px-5 py-2.5 font-mono text-sm font-bold text-sheet transition-colors hover:bg-ink/85 focus:outline-none focus-visible:ring-4 focus-visible:ring-highlighter disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border-2 border-ink px-5 py-2.5 font-mono text-sm font-bold text-ink transition-colors hover:bg-highlighter/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-highlighter;
+  }
+
+  .input {
+    @apply block w-full rounded-sm border border-ink/30 bg-sheet/80 px-3 py-2 text-sm text-ink placeholder-ink/40 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20;
+  }
+}

@@ -1,7 +1,7 @@
 /* eslint-disable */
-const CLIENT_ID = '763649715398-0rugcdl4edjk3bdi1bhsova5j7rtq3ev.apps.googleusercontent.com';
+const CLIENT_ID = process.env.VUE_APP_GOOGLE_CLIENT_ID;
  // eslint-disable-next-line
-const API_KEY = 'AIzaSyAlpOFi7TMf1KtJ7hlGOKWz_wHZesA4LD0' ;
+const API_KEY = process.env.VUE_APP_GOOGLE_API_KEY;
 
 var client;
 var access_token;

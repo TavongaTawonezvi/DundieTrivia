@@ -1,9 +1,9 @@
 <template>
-     <nav class="bg-white py-2 md:py-4 dark:bg-slate-800">
-    <div class="container justify-evenly px-4 mx-auto md:flex md:items-center">
+     <nav class="border-b-4 border-double border-rule bg-sheet">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
 
       <div class="flex justify-between items-center">
-        <a href="#" class="font-bold text-xl text-slate-900 dark:text-slate-100">DundieTrivia</a>
+        <router-link to="/" class="font-mono text-xl font-bold text-ink">DundieTrivia</router-link>
         <!-- <img v-show="!isDarkMode" src="../assets/logos/custom-logo.png" alt="Light Mode Logo">
           <img v-show="isDarkMode" src="../assets/logos/custom-logo-dark.png" alt="Dark Mode Logo"> -->
 
@@ -12,12 +12,12 @@
         </button> -->
           </div>
           <div>
-        <button type="button" v-show="!isDarkMode" @click="toggleTheme" class="block flex items-center text-gray-600 hover:text-blue-600 font-medium dark:text-neutral-400 dark:hover:text-neutral-500" data-hs-theme-click-value="dark">
+        <button type="button" v-show="!isDarkMode" @click="toggleTheme" class="flex items-center font-medium text-ink-muted hover:text-ink" data-hs-theme-click-value="dark">
           <svg class="flex-shrink-0 size-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
-        <button type="button" v-show="isDarkMode" @click="toggleTheme" class="block flex items-center text-gray-600 hover:text-blue-600 font-medium dark:text-neutral-400 dark:hover:text-neutral-500" data-hs-theme-click-value="light">
+        <button type="button" v-show="isDarkMode" @click="toggleTheme" class="flex items-center font-medium text-ink-muted hover:text-ink" data-hs-theme-click-value="light">
   <svg class="flex-shrink-0 size-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="4"></circle>
     <path d="M12 2v2"></path>
