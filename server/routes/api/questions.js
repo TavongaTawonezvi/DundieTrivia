@@ -6,15 +6,13 @@ const router = express.Router();
 
 // Connect to the database (questions collection)
 async function loadQuestionsCollections() {
-    const client = await mongodb.MongoClient.connect
-    (`mongodb+srv://${process.env.MONGO_CON}.gq7ucfk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`);
+    const client = await mongodb.MongoClient.connect(process.env.MONGO_URI);
 
     return client.db('OfficeTrivia').collection('questions');
 }
 // Connect to the database (recommendedQuestions collection)
 async function loadRecommendedQuestionsCollections() {
-    const client = await mongodb.MongoClient.connect
-    (`mongodb+srv://${process.env.MONGO_CON}.gq7ucfk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`);
+    const client = await mongodb.MongoClient.connect(process.env.MONGO_URI);
 
     return client.db('OfficeTrivia').collection('recommendedQuestions');
 }
